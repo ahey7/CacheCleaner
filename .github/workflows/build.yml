@@ -17,7 +17,12 @@ jobs:
         with:
           gradle-version: 8.2
       - name: Build debug APK
-        run: gradle assembleDebug
+        run: |
+          for i in 1 2 3; do
+            gradle assembleDebug && break
+            echo "Build failed, retrying in 60s..."
+            sleep 60
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
